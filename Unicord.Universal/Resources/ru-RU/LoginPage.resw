@@ -58,11 +58,32 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+<data name="AccountNotFoundError" xml:space="preserve">
+  <value>Аккаунт с такими данными не найден.</value>
+</data>
+<data name="CaptchaCancelledError" xml:space="preserve">
+  <value>Капча не пройдена, войти не удалось.</value>
+</data>
+<data name="CaptchaUnsupportedError" xml:space="preserve">
+  <value>Discord требует капчу, а это устройство не может её показать. Попробуйте войти с помощью токена.</value>
+</data>
+<data name="EmailTextBox.PlaceholderText" xml:space="preserve">
+  <value>Эл. почта или номер телефона</value>
+</data>
+<data name="EmailVerificationRequiredError" xml:space="preserve">
+  <value>Аккаунт нужно подтвердить. Проверьте почту и попробуйте снова.</value>
+</data>
+<data name="InvalidCredentialsError" xml:space="preserve">
+  <value>Неверная почта или пароль. Проверьте данные и попробуйте снова.</value>
+</data>
 <data name="LoadFileButton.Content" xml:space="preserve">
   <value>Загрузить из файла...</value>
 </data>
 <data name="LoginButton.Content" xml:space="preserve">
   <value>Войти</value>
+</data>
+<data name="LoginFailedError" xml:space="preserve">
+  <value>Не удалось войти. Проверьте соединение и попробуйте снова.</value>
 </data>
 <data name="LoginWithDiscordButton.Content" xml:space="preserve">
   <value>Войти через Discord</value>
@@ -70,7 +91,37 @@
 <data name="LoginWithTokenButton.Content" xml:space="preserve">
   <value>Войти с помощью токена</value>
 </data>
+<data name="MissingCredentialsError" xml:space="preserve">
+  <value>Введите почту и пароль.</value>
+</data>
+<data name="PasswordTextBox.PlaceholderText" xml:space="preserve">
+  <value>Пароль</value>
+</data>
+<data name="PhoneVerificationRequiredError" xml:space="preserve">
+  <value>Аккаунту нужно подтверждение номера телефона. Сделайте это в другом клиенте Discord.</value>
+</data>
+<data name="RateLimitedError" xml:space="preserve">
+  <value>Слишком много попыток. Повторите через {0:0} сек.</value>
+</data>
 <data name="TokenTextBox.PlaceholderText" xml:space="preserve">
   <value>Токен Discord</value>
+</data>
+<data name="TwoFactorCodeTextBox.PlaceholderText" xml:space="preserve">
+  <value>000000</value>
+</data>
+<data name="TwoFactorDialog.CloseButtonText" xml:space="preserve">
+  <value>Отмена</value>
+</data>
+<data name="TwoFactorDialog.PrimaryButtonText" xml:space="preserve">
+  <value>Подтвердить</value>
+</data>
+<data name="TwoFactorFailedError" xml:space="preserve">
+  <value>Неверный код. Попробуйте ещё раз.</value>
+</data>
+<data name="TwoFactorSubtitle.Text" xml:space="preserve">
+  <value>Введите шестизначный код из приложения-аутентификатора.</value>
+</data>
+<data name="TwoFactorTitle.Text" xml:space="preserve">
+  <value>Двухфакторная аутентификация</value>
 </data>
 </root>

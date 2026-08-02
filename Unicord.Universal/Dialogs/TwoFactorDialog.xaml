@@ -1,0 +1,56 @@
+﻿<ContentDialog
+    x:Uid="/LoginPage/TwoFactorDialog"
+    x:Class="Unicord.Universal.Dialogs.TwoFactorDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Unicord.Universal.Dialogs"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    PrimaryButtonText="Verify"
+    CloseButtonText="Cancel"
+    Style="{ThemeResource DefaultContentDialogStyle}"
+    PrimaryButtonStyle="{ThemeResource AccentButtonStyle}"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="False"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+    Loaded="ContentDialog_Loaded">
+
+    <Grid MaxWidth="400">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleTextBlock"
+                   x:Uid="/LoginPage/TwoFactorTitle"
+                   Style="{StaticResource SubtitleTextBlockStyle}"
+                   TextWrapping="Wrap"
+                   Text="/LoginPage/TwoFactorTitle"/>
+
+        <TextBlock x:Name="SubtitleTextBlock"
+                   x:Uid="/LoginPage/TwoFactorSubtitle"
+                   Grid.Row="1"
+                   Margin="0,4,0,0"
+                   TextWrapping="Wrap"
+                   Text="/LoginPage/TwoFactorSubtitle"/>
+
+        <TextBox x:Name="CodeTextBox"
+                 x:Uid="/LoginPage/TwoFactorCodeTextBox"
+                 Grid.Row="2"
+                 Margin="0,12,0,0"
+                 MaxLength="6"
+                 InputScope="NumericPin"
+                 PlaceholderText="000000"
+                 TextChanged="CodeTextBox_TextChanged"/>
+
+        <TextBlock x:Name="ErrorTextBlock"
+                   Grid.Row="3"
+                   Margin="0,8,0,0"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed"
+                   Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+    </Grid>
+</ContentDialog>

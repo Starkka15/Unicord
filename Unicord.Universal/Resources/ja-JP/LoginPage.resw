@@ -117,11 +117,32 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AccountNotFoundError" xml:space="preserve">
+    <value>その情報に一致するアカウントが見つかりませんでした。</value>
+  </data>
+  <data name="CaptchaCancelledError" xml:space="preserve">
+    <value>キャプチャが完了しなかったため、ログインできませんでした。</value>
+  </data>
+  <data name="CaptchaUnsupportedError" xml:space="preserve">
+    <value>Discordがキャプチャを要求していますが、このデバイスでは表示できません。トークンでログインしてください。</value>
+  </data>
+  <data name="EmailTextBox.PlaceholderText" xml:space="preserve">
+    <value>メールアドレスまたは電話番号</value>
+  </data>
+  <data name="EmailVerificationRequiredError" xml:space="preserve">
+    <value>アカウントの認証が必要です。メールを確認してからもう一度お試しください。</value>
+  </data>
+  <data name="InvalidCredentialsError" xml:space="preserve">
+    <value>メールアドレスまたはパスワードが正しくありません。入力内容を確認してください。</value>
+  </data>
   <data name="LoadFileButton.Content" xml:space="preserve">
     <value>ファイルから読み込む</value>
   </data>
   <data name="LoginButton.Content" xml:space="preserve">
     <value>ログイン</value>
+  </data>
+  <data name="LoginFailedError" xml:space="preserve">
+    <value>ログインできませんでした。接続を確認してもう一度お試しください。</value>
   </data>
   <data name="LoginWithDiscordButton.Content" xml:space="preserve">
     <value>Discordからログイン</value>
@@ -129,7 +150,37 @@
   <data name="LoginWithTokenButton.Content" xml:space="preserve">
     <value>トークンでログイン</value>
   </data>
+  <data name="MissingCredentialsError" xml:space="preserve">
+    <value>メールアドレスとパスワードを入力してください。</value>
+  </data>
+  <data name="PasswordTextBox.PlaceholderText" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="PhoneVerificationRequiredError" xml:space="preserve">
+    <value>アカウントに電話番号の認証が必要です。別のDiscordクライアントで完了してください。</value>
+  </data>
+  <data name="RateLimitedError" xml:space="preserve">
+    <value>レート制限中です。{0:0}秒後にもう一度お試しください。</value>
+  </data>
   <data name="TokenTextBox.PlaceholderText" xml:space="preserve">
     <value>Discordのトークン</value>
+  </data>
+  <data name="TwoFactorCodeTextBox.PlaceholderText" xml:space="preserve">
+    <value>000000</value>
+  </data>
+  <data name="TwoFactorDialog.CloseButtonText" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="TwoFactorDialog.PrimaryButtonText" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="TwoFactorFailedError" xml:space="preserve">
+    <value>コードが正しくありません。もう一度お試しください。</value>
+  </data>
+  <data name="TwoFactorSubtitle.Text" xml:space="preserve">
+    <value>認証アプリに表示されている6桁のコードを入力してください。</value>
+  </data>
+  <data name="TwoFactorTitle.Text" xml:space="preserve">
+    <value>二要素認証</value>
   </data>
 </root>
