@@ -117,13 +117,64 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AccountNotFoundError" xml:space="preserve">
+    <value>Aucun compte ne correspond à ces informations.</value>
+  </data>
+  <data name="CaptchaCancelledError" xml:space="preserve">
+    <value>Le captcha n'a pas été validé, la connexion a échoué.</value>
+  </data>
+  <data name="CaptchaUnsupportedError" xml:space="preserve">
+    <value>Discord demande un captcha, que cet appareil ne peut pas afficher. Essayez de vous connecter avec un token.</value>
+  </data>
+  <data name="EmailTextBox.PlaceholderText" xml:space="preserve">
+    <value>E-mail ou numéro de téléphone</value>
+  </data>
+  <data name="EmailVerificationRequiredError" xml:space="preserve">
+    <value>Votre compte doit être vérifié. Consultez vos e-mails, puis réessayez.</value>
+  </data>
+  <data name="InvalidCredentialsError" xml:space="preserve">
+    <value>E-mail ou mot de passe invalide. Vérifiez vos informations et réessayez.</value>
+  </data>
   <data name="LoadFileButton.Content" xml:space="preserve">
     <value>Ouvrir...</value>
   </data>
   <data name="LoginButton.Content" xml:space="preserve">
     <value>Se connecter</value>
   </data>
+  <data name="LoginFailedError" xml:space="preserve">
+    <value>Connexion impossible. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="MissingCredentialsError" xml:space="preserve">
+    <value>Veuillez saisir votre e-mail et votre mot de passe.</value>
+  </data>
+  <data name="PasswordTextBox.PlaceholderText" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="PhoneVerificationRequiredError" xml:space="preserve">
+    <value>Votre compte nécessite une vérification par téléphone. Effectuez-la depuis un autre client Discord.</value>
+  </data>
+  <data name="RateLimitedError" xml:space="preserve">
+    <value>Trop de tentatives. Réessayez dans {0:0} secondes.</value>
+  </data>
   <data name="TokenTextBox.PlaceholderText" xml:space="preserve">
     <value>Token Discord</value>
+  </data>
+  <data name="TwoFactorCodeTextBox.PlaceholderText" xml:space="preserve">
+    <value>000000</value>
+  </data>
+  <data name="TwoFactorDialog.CloseButtonText" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="TwoFactorDialog.PrimaryButtonText" xml:space="preserve">
+    <value>Vérifier</value>
+  </data>
+  <data name="TwoFactorFailedError" xml:space="preserve">
+    <value>Code invalide. Veuillez réessayer.</value>
+  </data>
+  <data name="TwoFactorSubtitle.Text" xml:space="preserve">
+    <value>Saisissez le code à six chiffres de votre application d'authentification.</value>
+  </data>
+  <data name="TwoFactorTitle.Text" xml:space="preserve">
+    <value>Authentification à deux facteurs</value>
   </data>
 </root>

@@ -4,21 +4,48 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Unicord.Universal.Pages"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:lib="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d"
     Loaded="Page_Loaded">
     <Grid>
-        <StackPanel MaxWidth="400" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">           
+        <StackPanel x:Name="LoginPanel" MaxWidth="400" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
             <Image Source="{ThemeResource DiscordWordMark}" Margin="0,12" />
+
+            <TextBlock x:Name="ErrorTextBlock"
+                       Margin="0,0,0,8"
+                       TextWrapping="Wrap"
+                       Visibility="Collapsed"
+                       Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+
+            <TextBox x:Name="EmailTextBox"
+                     x:Uid="/LoginPage/EmailTextBox"
+                     Margin="0,0,0,8"
+                     InputScope="EmailNameOrAddress"
+                     PlaceholderText="Email or Phone Number"
+                     KeyDown="CredentialBox_KeyDown"/>
+
+            <PasswordBox x:Name="PasswordTextBox"
+                         x:Uid="/LoginPage/PasswordTextBox"
+                         Margin="0,0,0,12"
+                         PlaceholderText="Password"
+                         KeyDown="CredentialBox_KeyDown"/>
+
+            <Button x:Name="LoginButton"
+                    x:Uid="/LoginPage/LoginButton"
+                    Content="Login"
+                    Click="LoginButton_Click"
+                    BorderThickness="0"
+                    HorizontalAlignment="Stretch"
+                    Style="{ThemeResource AccentButtonStyle}">
+            </Button>
 
             <Button x:Name="TokenLoginButton"
                     x:Uid="/LoginPage/LoginWithTokenButton"
                     Content="Login with Token"
                     Click="TokenLoginButton_Click"
-                    BorderThickness="0"
-                    HorizontalAlignment="Stretch"
-                    Style="{ThemeResource AccentButtonStyle}">
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Stretch">
             </Button>
 
             <Button x:Name="QrLoginButton"
@@ -27,6 +54,10 @@
                     Margin="0,8,0,0"
                     HorizontalAlignment="Stretch">
             </Button>
+            <ProgressBar x:Name="LoginProgress"
+                         Margin="0,12,0,0"
+                         IsIndeterminate="True"
+                         Visibility="Collapsed"/>
         </StackPanel>
      </Grid>
 </Page>
