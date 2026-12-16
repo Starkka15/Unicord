@@ -68,7 +68,16 @@
     <Color x:Key="DangerColour">#FFDC3545</Color>
     <Color x:Key="DangerLight1Colour">#FFD45562</Color>
     <Color x:Key="DangerForegroundColor">#FFFFFFFF</Color>
-    
+
+    <Color x:Key="WarningColour">#FFFFC107</Color>
+
+    <SolidColorBrush x:Key="DangerBrush" Color="{ThemeResource DangerColour}"/>
+
+    <!-- voice signal indicator, keyed off UDP ping. See VoicePingConverters. -->
+    <SolidColorBrush x:Key="VoicePingGoodBrush" Color="{ThemeResource SuccessColour}"/>
+    <SolidColorBrush x:Key="VoicePingFairBrush" Color="{ThemeResource WarningColour}"/>
+    <SolidColorBrush x:Key="VoicePingPoorBrush" Color="{ThemeResource DangerColour}"/>
+
     <!-- src: https://discordapp.com/branding -->
     <Color x:Key="DiscordBlurpleColour">#FF7289DA</Color>
     <Color x:Key="DiscordBlurpleLight1Colour">#FF8699DF</Color>

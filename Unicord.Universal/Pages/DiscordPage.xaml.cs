@@ -39,6 +39,7 @@ namespace Unicord.Universal.Pages
         private MainPageArgs _args;
         private bool _loaded;
         private bool _ready;
+        private double _sidebarInset;
 
         internal DiscordPageViewModel Model { get; }
         internal bool IsWindowVisible { get; private set; }
@@ -54,6 +55,37 @@ namespace Unicord.Universal.Pages
             WeakReferenceMessenger.Default.Register<DiscordPage, ReadyEventArgs>(this, (r, e) => r.OnReady(e.Event));
             WeakReferenceMessenger.Default.Register<DiscordPage, MessageCreateEventArgs>(this, (r, e) => r.Notification_MessageCreated(e.Event));
         }
+
+        /// <summary>
+        /// The guild rail and the channel list end above the floating user panel. That gap used to
+        /// be a hardcoded 68px, which was the height of the pill alone; now that a call adds a panel
+        /// on top of it the card is much taller, and the last channels ended up underneath it with
+        /// no way to scroll them into view. The gap follows the card's real height instead.
+        /// </summary>
+        private void UserPanel_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            // the card's own margin sits outside its size
+            _sidebarInset = e.NewSize.Height + UserPanel.Margin.Top + UserPanel.Margin.Bottom;
+
+            // the rail's panel is inside its ScrollViewer, so padding it grows the content
+            GuildRailPanel.Padding = new Thickness(0, 0, 0, _sidebarInset);
+            ApplySidebarInset();
+        }
+
+        /// <summary>
+        /// Hands the reservation to the sidebar page so it can pad its own list. It must not be
+        /// padding on the frame's container: that is the list's viewport, and resizing a viewport
+        /// mid-scroll makes a virtualised list re-realise from the top, which is what threw the
+        /// channel list back to the first channel every time a call started.
+        /// </summary>
+        private void ApplySidebarInset()
+        {
+            if (LeftSidebarFrame?.Content is ISidebarInsetTarget target)
+                target.SetBottomInset(_sidebarInset);
+        }
+
+        private void LeftSidebarFrame_Navigated(object sender, NavigationEventArgs e)
+            => ApplySidebarInset();
 
         private void Current_VisibilityChanged(object sender, VisibilityChangedEventArgs e)
         {
@@ -105,8 +137,13 @@ namespace Unicord.Universal.Pages
                 SplitPaneService.GetForCurrentView()
                     .ToggleLeftPane();
 
-                LeftSidebarFrame.Navigate(typeof(DMChannelsPage));
-                MainFrame.Navigate(typeof(FriendsPage));
+                // What to show first is decided once READY has landed, in LoadAsync. This used to
+                // open the DM list and the friends page here as well, and the two run off unrelated
+                // triggers - the XAML Loaded event and the gateway's READY - with no order between
+                // them. When READY won, LoadAsync restored the last channel, selected its guild and
+                // navigated the sidebar, then awaited the guild sync; this ran in that gap and put
+                // the DM list back over the top. The result was a DM sidebar next to a guild
+                // channel, with that guild still selected in the rail.
             }
             catch (Exception ex)
             {
@@ -133,8 +170,8 @@ namespace Unicord.Universal.Pages
                 {
                     Analytics.TrackEvent("DiscordPage_NavigateToFriendsPage");
                     Model.IsFriendsSelected = true;
-                    //LeftSidebarFrame.Navigate(typeof(DMChannelsPage));
-                    //MainFrame.Navigate(typeof(FriendsPage));
+                    LeftSidebarFrame.Navigate(typeof(DMChannelsPage));
+                    MainFrame.Navigate(typeof(FriendsPage));
                 }
 
                 var possibleConnection = await VoiceConnectionModel.FindExistingConnectionAsync();
@@ -216,6 +253,18 @@ namespace Unicord.Universal.Pages
         {
             var service = SettingsService.GetForCurrentView();
             await service.OpenAsync();
+        }
+
+        private void MuteVoice_Click(object sender, RoutedEventArgs e)
+        {
+            if (Model.VoiceModel != null)
+                Model.VoiceModel.Muted = !Model.VoiceModel.Muted;
+        }
+
+        private void DeafenVoice_Click(object sender, RoutedEventArgs e)
+        {
+            if (Model.VoiceModel != null)
+                Model.VoiceModel.Deafened = !Model.VoiceModel.Deafened;
         }
 
         private async void TreeView_ItemInvoked(MUXC.TreeView sender, MUXC.TreeViewItemInvokedEventArgs args)
