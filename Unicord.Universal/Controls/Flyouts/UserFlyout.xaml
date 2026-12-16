@@ -1,4 +1,5 @@
 ﻿<utilities:AdaptiveFlyout
+    xmlns:w1803="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,6)"
     x:Class="Unicord.Universal.Controls.Flyouts.UserFlyout"
     xmlns:utilities="using:Unicord.Universal.Utilities"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -115,7 +116,7 @@
                         <!-- Friends group (icons + link + dot) -->
                         <StackPanel x:Name="MutualFriendsGroup" Orientation="Horizontal" Margin="0,0,12,0" Visibility="Collapsed">
                             <!-- Friend Icons (up to 3, shown when mutual friends exist) -->
-                            <StackPanel x:Name="MutualFriendIcons" Orientation="Horizontal" Spacing="-6" Visibility="Collapsed" Margin="0,0,12,0">
+                            <StackPanel x:Name="MutualFriendIcons" Orientation="Horizontal" w1803:Spacing="-6" Visibility="Collapsed" Margin="0,0,12,0">
                                 <lib:PersonPicture x:Name="FriendIcon1"
                                                   Width="20"
                                                   Height="20"
@@ -158,7 +159,7 @@
                             <!-- Server Icons (up to 3, hidden if mutual friends exist) -->
                             <StackPanel x:Name="MutualServerIcons"
                                         Orientation="Horizontal"
-                                        Spacing="-6"
+                                        w1803:Spacing="-6"
                                         Visibility="Collapsed"
                                         Margin="0,0,6,0">
                                 <lib:PersonPicture x:Name="ServerIcon1"
@@ -214,7 +215,7 @@
                             <ToolTipService.ToolTip>
                                 <TextBlock x:Name="RolesExpandTooltip" Text="Show All Roles"/>
                             </ToolTipService.ToolTip>
-                            <StackPanel Orientation="Horizontal" Spacing="4">
+                            <StackPanel Orientation="Horizontal" w1803:Spacing="4">
                                 <TextBlock x:Name="RolesMoreCount"
                                            Style="{ThemeResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

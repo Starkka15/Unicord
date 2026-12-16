@@ -1,4 +1,5 @@
 ﻿<ResourceDictionary
+    xmlns:w1803="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,6)"
     x:Class="Unicord.Universal.Resources.Templates"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -345,7 +346,7 @@
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" 
                 Padding="6,4,8,4"
                 CornerRadius="{ThemeResource RoleTemplate_CornerRadius}">
-            <StackPanel Orientation="Horizontal" Spacing="6">
+            <StackPanel Orientation="Horizontal" w1803:Spacing="6">
                 <Ellipse Width="12" Height="12" 
                          Fill="{x:Bind Color}"
                          VerticalAlignment="Center"/>

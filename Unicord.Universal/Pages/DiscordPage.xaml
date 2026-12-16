@@ -1,4 +1,5 @@
 ﻿<Page
+    xmlns:w1809="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,7)"
     x:Name="self"
     x:Class="Unicord.Universal.Pages.DiscordPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -231,7 +232,7 @@
                       Background="{ThemeResource DiscordPage_UserPill_Background}"
                       BorderBrush="{ThemeResource DiscordPage_SecondaryGrid_BorderBrush}"
                       BorderThickness="{ThemeResource DiscordPage_SecondaryGrid_BorderThickness}"
-                      CornerRadius="{ThemeResource DiscordPage_UserPill_CornerRadius}">
+                      w1809:CornerRadius="{ThemeResource DiscordPage_UserPill_CornerRadius}">
                     <w1903:Grid.Shadow>
                         <w1903:ThemeShadow />
                     </w1903:Grid.Shadow>
