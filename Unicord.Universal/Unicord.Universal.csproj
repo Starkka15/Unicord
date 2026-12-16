@@ -487,7 +487,8 @@
     <Compile Include="Voice\VoiceAudioEngine.cs" />
     <Compile Include="Voice\VoicePcmPool.cs" />
     <Compile Include="Misc\DiagnosticLog.cs" />
-    <Content Include="Voice\native\unicord_dave.dll">
+    <!-- Prebuilt for x64 only; other packages leave it out and voice reports DAVE as unavailable. -->
+    <Content Include="Voice\native\unicord_dave.dll" Condition="'$(Platform)' == 'x64'">
       <Link>unicord_dave.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

@@ -52,44 +52,105 @@ namespace Unicord.Universal.Voice
             RecordWait(watch.ElapsedMilliseconds);
         }
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern IntPtr dave_create(ushort protocolVersion, ulong userId, ulong channelId);
+        // Bound at first use rather than with [DllImport]: .NET Native turns a DllImport into a
+        // static import, so a package whose unicord_dave.dll is missing or built for another
+        // architecture (the ARM package carried the x64 one) could not start at all. Loaded
+        // this way, the worst case is that voice encryption is unavailable.
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate IntPtr CreateFn(ushort protocolVersion, ulong userId, ulong channelId);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void DestroyFn(IntPtr handle);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void FreeBufFn(IntPtr ptr, int len);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int SetExternalSenderFn(IntPtr handle, byte[] data, int len);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int CreateKeyPackageFn(IntPtr handle, out IntPtr outPtr, out int outLen);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int ProcessProposalsFn(IntPtr handle, byte opType, byte[] data, int len, ulong[] userIds, int userCount, out IntPtr outPtr, out int outLen);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int ProcessDataFn(IntPtr handle, byte[] data, int len);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int EncryptOpusFn(IntPtr handle, byte[] data, int len, out IntPtr outPtr, out int outLen);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int DecryptFn(IntPtr handle, ulong userId, byte[] data, int len, out IntPtr outPtr, out int outLen);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int IsReadyFn(IntPtr handle);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void SetPassthroughFn(IntPtr handle, int enabled, uint expiry);
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern void dave_destroy(IntPtr handle);
+        [DllImport("api-ms-win-core-libraryloader-l2-1-0.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr LoadPackagedLibrary(string fileName, uint reserved);
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern void dave_free_buf(IntPtr ptr, int len);
+        [DllImport("api-ms-win-core-libraryloader-l1-2-0.dll", CharSet = CharSet.Ansi, SetLastError = true)]
+        private static extern IntPtr GetProcAddress(IntPtr module, string procName);
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_set_external_sender(IntPtr handle, byte[] data, int len);
+        private static readonly object _bindLock = new object();
+        private static bool _bound;
+        private static Exception _bindError;
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_create_key_package(IntPtr handle, out IntPtr outPtr, out int outLen);
+        private static CreateFn dave_create;
+        private static DestroyFn dave_destroy;
+        private static FreeBufFn dave_free_buf;
+        private static SetExternalSenderFn dave_set_external_sender;
+        private static CreateKeyPackageFn dave_create_key_package;
+        private static ProcessProposalsFn dave_process_proposals;
+        private static ProcessDataFn dave_process_commit;
+        private static ProcessDataFn dave_process_welcome;
+        private static EncryptOpusFn dave_encrypt_opus;
+        private static DecryptFn dave_decrypt;
+        private static IsReadyFn dave_is_ready;
+        private static SetPassthroughFn dave_set_passthrough;
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_process_proposals(IntPtr handle, byte opType, byte[] data, int len, ulong[] userIds, int userCount, out IntPtr outPtr, out int outLen);
+        /// <summary>
+        /// Whether unicord_dave.dll could be loaded for this device's architecture.
+        /// </summary>
+        public static bool IsAvailable
+        {
+            get
+            {
+                try { Bind(); return true; }
+                catch { return false; }
+            }
+        }
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_process_commit(IntPtr handle, byte[] data, int len);
+        private static void Bind()
+        {
+            lock (_bindLock)
+            {
+                if (_bound)
+                    return;
+                if (_bindError != null)
+                    throw new InvalidOperationException("DAVE voice encryption is unavailable on this device: " + _bindError.Message, _bindError);
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_process_welcome(IntPtr handle, byte[] data, int len);
+                try
+                {
+                    var module = LoadPackagedLibrary(Dll, 0);
+                    if (module == IntPtr.Zero)
+                        throw new DllNotFoundException($"{Dll} could not be loaded (error {Marshal.GetLastWin32Error()}).");
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_encrypt_opus(IntPtr handle, byte[] data, int len, out IntPtr outPtr, out int outLen);
+                    T Get<T>(string name) where T : class
+                    {
+                        var address = GetProcAddress(module, name);
+                        if (address == IntPtr.Zero)
+                            throw new EntryPointNotFoundException($"{Dll} has no {name}.");
+                        return Marshal.GetDelegateForFunctionPointer<T>(address);
+                    }
 
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_decrypt(IntPtr handle, ulong userId, byte[] data, int len, out IntPtr outPtr, out int outLen);
-
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern int dave_is_ready(IntPtr handle);
-
-        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
-        private static extern void dave_set_passthrough(IntPtr handle, int enabled, uint expiry);
+                    dave_create = Get<CreateFn>("dave_create");
+                    dave_destroy = Get<DestroyFn>("dave_destroy");
+                    dave_free_buf = Get<FreeBufFn>("dave_free_buf");
+                    dave_set_external_sender = Get<SetExternalSenderFn>("dave_set_external_sender");
+                    dave_create_key_package = Get<CreateKeyPackageFn>("dave_create_key_package");
+                    dave_process_proposals = Get<ProcessProposalsFn>("dave_process_proposals");
+                    dave_process_commit = Get<ProcessDataFn>("dave_process_commit");
+                    dave_process_welcome = Get<ProcessDataFn>("dave_process_welcome");
+                    dave_encrypt_opus = Get<EncryptOpusFn>("dave_encrypt_opus");
+                    dave_decrypt = Get<DecryptFn>("dave_decrypt");
+                    dave_is_ready = Get<IsReadyFn>("dave_is_ready");
+                    dave_set_passthrough = Get<SetPassthroughFn>("dave_set_passthrough");
+                    _bound = true;
+                }
+                catch (Exception ex)
+                {
+                    _bindError = ex;
+                    throw new InvalidOperationException("DAVE voice encryption is unavailable on this device: " + ex.Message, ex);
+                }
+            }
+        }
 
         public DaveNative(ushort protocolVersion, ulong userId, ulong channelId)
         {
+            Bind();
             _handle = dave_create(protocolVersion, userId, channelId);
             if (_handle == IntPtr.Zero)
                 throw new InvalidOperationException("Failed to create DAVE session.");
