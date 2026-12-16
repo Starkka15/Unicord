@@ -128,6 +128,17 @@ namespace Unicord.Universal
         {
             Logger.LogError(e.Exception);
             Logger.Log(e.Message);
+
+            // The trace is buffered and often never reaches disk when the app goes down at startup,
+            // so keep a plain copy of the error too.
+            try
+            {
+                System.IO.File.AppendAllText(
+                    System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "crash.log"),
+                    $"{System.DateTimeOffset.Now:O} {e.Exception}{System.Environment.NewLine}{System.Environment.NewLine}");
+            }
+            catch { }
+
             e.Handled = true;
         }
 
