@@ -274,7 +274,6 @@
                                           Grid.Column="1"
                                           Content="&#xED54;"
                                           Margin="4,4,0,4"
-                                          VerticalAlignment="Bottom"
                                           VerticalAlignment="Center"
                                           Style="{ThemeResource IconToggleButtonStyle}"
                                           Click="EmoteButton_Click" />
