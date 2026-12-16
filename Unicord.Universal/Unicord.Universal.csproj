@@ -487,8 +487,12 @@
     <Compile Include="Voice\VoiceAudioEngine.cs" />
     <Compile Include="Voice\VoicePcmPool.cs" />
     <Compile Include="Misc\DiagnosticLog.cs" />
-    <!-- Prebuilt for x64 only; other packages leave it out and voice reports DAVE as unavailable. -->
+    <!-- unicord_dave.dll is prebuilt per architecture (x64, ARM); others leave it out and voice reports DAVE as unavailable. -->
     <Content Include="Voice\native\unicord_dave.dll" Condition="'$(Platform)' == 'x64'">
+      <Link>unicord_dave.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Voice\native\arm\unicord_dave.dll" Condition="'$(Platform)' == 'ARM'">
       <Link>unicord_dave.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
